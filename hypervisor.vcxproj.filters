@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Driver Files">
+      <UniqueIdentifier>{8E41214B-6785-4CFE-B992-037D68949A14}</UniqueIdentifier>
+      <Extensions>inf;inv;inx;mof;mc;</Extensions>
+    </Filter>
+    <Filter Include="Source Files\core">
+      <UniqueIdentifier>{A1B2C3D4-1111-2222-3333-444455556666}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\arch">
+      <UniqueIdentifier>{A1B2C3D4-1111-2222-3333-444455557777}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\arch\amd">
+      <UniqueIdentifier>{A1B2C3D4-1111-2222-3333-444455558888}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\memory">
+      <UniqueIdentifier>{A1B2C3D4-1111-2222-3333-44445555AAAA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\cpu">
+      <UniqueIdentifier>{A1B2C3D4-1111-2222-3333-44445555BBBB}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\shared">
+      <UniqueIdentifier>{A1B2C3D4-1111-2222-3333-44445555CCCC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\core">
+      <UniqueIdentifier>{A1B2C3D4-1111-2222-3333-44445555DDDD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\arch">
+      <UniqueIdentifier>{A1B2C3D4-1111-2222-3333-44445555EEEE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\arch\amd">
+      <UniqueIdentifier>{A1B2C3D4-1111-2222-3333-44445555FFFF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\memory">
+      <UniqueIdentifier>{A1B2C3D4-2222-3333-4444-555566661111}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\util">
+      <UniqueIdentifier>{A1B2C3D4-2222-3333-4444-555566662222}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\asm">
+      <UniqueIdentifier>{A1B2C3D4-2222-3333-4444-555566663333}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <!-- Source Files -->
+  <ItemGroup>
+    <ClCompile Include="src\driver.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\hv.c">
+      <Filter>Source Files\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\vcpu.c">
+      <Filter>Source Files\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\broadcast.c">
+      <Filter>Source Files\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\process_cache.c">
+      <Filter>Source Files\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\arch\amd\svm.c">
+      <Filter>Source Files\arch\amd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\arch\amd\npt.c">
+      <Filter>Source Files\arch\amd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\arch\amd\msr.c">
+      <Filter>Source Files\arch\amd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\arch\amd\vmexit.c">
+      <Filter>Source Files\arch\amd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\memory\mtrr.c">
+      <Filter>Source Files\memory</Filter>
+    </ClCompile>
+    <ClCompile Include="src\arch\amd\idt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\memory\host_pt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\arch\amd\npt_hook.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\memory\fwa.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <!-- Header Files -->
+  <ItemGroup>
+    <ClInclude Include="src\cpu\ia32.h">
+      <Filter>Header Files\cpu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\cpu\cpuid.h">
+      <Filter>Header Files\cpu</Filter>
+    </ClInclude>
+    <ClInclude Include="src\shared\shared.h">
+      <Filter>Header Files\shared</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\hv.h">
+      <Filter>Header Files\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\vcpu.h">
+      <Filter>Header Files\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\broadcast.h">
+      <Filter>Header Files\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\process_cache.h">
+      <Filter>Header Files\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\arch\amd\svm.h">
+      <Filter>Header Files\arch\amd</Filter>
+    </ClInclude>
+    <ClInclude Include="src\arch\amd\npt.h">
+      <Filter>Header Files\arch\amd</Filter>
+    </ClInclude>
+    <ClInclude Include="src\arch\amd\msr.h">
+      <Filter>Header Files\arch\amd</Filter>
+    </ClInclude>
+    <ClInclude Include="src\arch\amd\vmexit.h">
+      <Filter>Header Files\arch\amd</Filter>
+    </ClInclude>
+    <ClInclude Include="src\memory\paging.h">
+      <Filter>Header Files\memory</Filter>
+    </ClInclude>
+    <ClInclude Include="src\memory\mtrr.h">
+      <Filter>Header Files\memory</Filter>
+    </ClInclude>
+    <ClInclude Include="src\util\util.h">
+      <Filter>Header Files\util</Filter>
+    </ClInclude>
+    <ClInclude Include="src\util\log.h">
+      <Filter>Header Files\util</Filter>
+    </ClInclude>
+    <ClInclude Include="src\arch\amd\idt.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\memory\host_pt.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\arch\amd\npt_hook.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\memory\fwa.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <!-- Assembly Files -->
+  <ItemGroup>
+    <MASM Include="src\arch\amd\svm.asm">
+      <Filter>Source Files\asm</Filter>
+    </MASM>
+    <MASM Include="src\arch\amd\idt_handlers.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
+  </ItemGroup>
+  <!-- INF -->
+</Project>

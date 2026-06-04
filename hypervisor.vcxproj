@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F68BB0B1-6191-8069-DDAB-055D10F0E024}</ProjectGuid>
+    <TemplateGuid>{1bc93793-694f-48fe-9372-81e2b05556fd}</TemplateGuid>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <MinimumVisualStudioVersion>12.0</MinimumVisualStudioVersion>
+    <Configuration>Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <RootNamespace>hypervisor</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.22621.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset>
+    <ConfigurationType>Driver</ConfigurationType>
+    <DriverType>WDM</DriverType>
+    <DriverTargetPlatform>Universal</DriverTargetPlatform>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset>
+    <ConfigurationType>Driver</ConfigurationType>
+    <DriverType>WDM</DriverType>
+    <DriverTargetPlatform>Universal</DriverTargetPlatform>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <DebuggerFlavor>DbgengKernelDebugger</DebuggerFlavor>
+    <EnableInf2cat>false</EnableInf2cat>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <DebuggerFlavor>DbgengKernelDebugger</DebuggerFlavor>
+    <EnableInf2cat>false</EnableInf2cat>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level4</WarningLevel>
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+    </ClCompile>
+    <DriverSign>
+      <FileDigestAlgorithm>sha256</FileDigestAlgorithm>
+    </DriverSign>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>Level4</WarningLevel>
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <DriverSign>
+      <FileDigestAlgorithm>sha256</FileDigestAlgorithm>
+    </DriverSign>
+  </ItemDefinitionGroup>
+  <!-- Source Files -->
+  <ItemGroup>
+    <ClCompile Include="src\arch\amd\idt.c" />
+    <ClCompile Include="src\arch\amd\npt_hook.c" />
+    <ClCompile Include="src\driver.c" />
+    <ClCompile Include="src\core\hv.c" />
+    <ClCompile Include="src\core\vcpu.c" />
+    <ClCompile Include="src\core\broadcast.c" />
+    <ClCompile Include="src\core\process_cache.c" />
+    <ClCompile Include="src\arch\amd\svm.c">
+      <ObjectFileName>$(IntDir)amd_svm.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\arch\amd\npt.c" />
+    <ClCompile Include="src\arch\amd\msr.c">
+      <ObjectFileName>$(IntDir)amd_msr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\arch\amd\vmexit.c">
+      <ObjectFileName>$(IntDir)amd_vmexit.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\memory\fwa.c" />
+    <ClCompile Include="src\memory\host_pt.c" />
+    <ClCompile Include="src\memory\mtrr.c" />
+  </ItemGroup>
+  <!-- Header Files -->
+  <ItemGroup>
+    <ClInclude Include="src\arch\amd\idt.h" />
+    <ClInclude Include="src\arch\amd\npt_hook.h" />
+    <ClInclude Include="src\cpu\ia32.h" />
+    <ClInclude Include="src\cpu\cpuid.h" />
+    <ClInclude Include="src\memory\fwa.h" />
+    <ClInclude Include="src\memory\host_pt.h" />
+    <ClInclude Include="src\shared\shared.h" />
+    <ClInclude Include="src\core\hv.h" />
+    <ClInclude Include="src\core\vcpu.h" />
+    <ClInclude Include="src\core\broadcast.h" />
+    <ClInclude Include="src\core\process_cache.h" />
+    <ClInclude Include="src\arch\amd\svm.h" />
+    <ClInclude Include="src\arch\amd\npt.h" />
+    <ClInclude Include="src\arch\amd\msr.h" />
+    <ClInclude Include="src\arch\amd\vmexit.h" />
+    <ClInclude Include="src\memory\paging.h" />
+    <ClInclude Include="src\memory\mtrr.h" />
+    <ClInclude Include="src\util\util.h" />
+    <ClInclude Include="src\util\log.h" />
+  </ItemGroup>
+  <!-- Assembly Files -->
+  <ItemGroup>
+    <MASM Include="src\arch\amd\idt_handlers.asm" />
+    <MASM Include="src\arch\amd\svm.asm" />
+  </ItemGroup>
+  <!-- INF -->
+  <ItemGroup>
+    <FilesToPackage Include="$(TargetPath)" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>
