@@ -203,3 +203,4 @@ Background reading I found useful:
 ## credits
 
 [Steven Richter (Hime7864 / Bidenator)](https://github.com/Hime7864) - shared a lot of ideas with me on SVM and firmware memory, originally came up with the FWA technique. Overall nerd of knowledge and a good friend.
+- aesi - process CR3 caching. 
